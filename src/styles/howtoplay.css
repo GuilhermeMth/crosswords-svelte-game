@@ -1,0 +1,542 @@
+/**
+ * CROSSWORDS - ESTILOS HOW TO PLAY
+ * Arquivo: src/styles/howtoplay.css
+ */
+
+.page-header {
+  background: var(--accent);
+  color: var(--paper-color);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  color: white;
+  margin-bottom: var(--spacing-md);
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.how-to-play-container {
+  background: var(--paper-color);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+/* ============================================================================
+   INSTRUÇÕES
+   ============================================================================ */
+
+.instructions-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.section-header {
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin: var(--spacing-2xl) 0 var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 3px solid var(--accent);
+  text-align: center;
+}
+
+.instruction-card {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  background: var(--paper-color);
+  padding: var(--spacing-lg);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.instruction-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+
+.instruction-card:hover .instruction-content h3,
+.instruction-card:hover .instruction-content p {
+  color: #fff !important;
+}
+
+.instruction-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--accent);
+  color: var(--paper-color);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.instruction-content h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-sm);
+}
+
+.instruction-content p {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ============================================================================
+   DICAS
+   ============================================================================ */
+
+.tips-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.tip-card {
+  background: var(--paper-color);
+  padding: var(--spacing-xl);
+  border-radius: 4px;
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.tip-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+
+.tip-card:hover h3,
+.tip-card:hover p,
+.tip-card:hover ul,
+.tip-card:hover li {
+  color: #fff !important;
+}
+
+.tip-card i {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.tip-card h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-md);
+}
+
+.tip-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.tip-card ul {
+  list-style: none;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.tip-card li {
+  padding: var(--spacing-sm) 0;
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.tip-card li::before {
+  content: "▸";
+  color: var(--accent);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+kbd {
+  background: var(--paper-dark);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--text-dark);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   EXEMPLO VISUAL
+   ============================================================================ */
+
+.example-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.example-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  background: var(--paper-color);
+  padding: var(--spacing-xl);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.example-grid h3,
+.example-clues h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-lg);
+}
+
+.sample-crossword {
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.sample-crossword td {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--ink);
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.sample-crossword .clue-start {
+  background: var(--paper-color);
+  color: var(--accent);
+  font-weight: bold;
+  position: relative;
+}
+
+.sample-crossword .clue-start::before {
+  content: attr(data-number);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: 0.7rem;
+}
+
+.sample-crossword .correct {
+  background: var(--success);
+  color: white;
+}
+
+.sample-crossword .incorrect {
+  background: #ffcccc;
+  color: var(--text-dark);
+}
+
+.sample-crossword .empty {
+  background: white;
+}
+
+.sample-crossword .black {
+  background: var(--ink);
+}
+
+.clues-example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.clue-group h4 {
+  color: var(--accent);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+}
+
+.clue-group p {
+  margin: var(--spacing-sm) 0;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.clue-group strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ============================================================================
+   DIFICULDADES
+   ============================================================================ */
+
+.difficulty-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.difficulty-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.difficulty-card {
+  background: var(--paper-color);
+  padding: var(--spacing-xl);
+  border-radius: 4px;
+  border-top: 4px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.difficulty-card.easy {
+  border-top-color: #28a745;
+  background: var(--paper-dark);
+}
+
+.difficulty-card.medium {
+  border-top-color: #ffc107;
+  background: var(--paper-dark);
+}
+
+.difficulty-card.hard {
+  border-top-color: #dc3545;
+  background: var(--paper-dark);
+}
+
+.difficulty-card h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-md);
+}
+
+.difficulty-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.difficulty-card .example {
+  background: var(--paper-color);
+  padding: var(--spacing-md);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ============================================================================
+   FAQ
+   ============================================================================ */
+
+.faq-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.faq-item {
+  background: var(--paper-color);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  padding: var(--spacing-lg);
+  background: linear-gradient(90deg, var(--paper-color) 0%, white 100%);
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.faq-item summary:hover {
+  background: #111 !important;
+  color: #fff !important;
+}
+
+.faq-item[open] summary {
+  background: linear-gradient(
+    90deg,
+    var(--paper-dark) 0%,
+    var(--paper-color) 100%
+  );
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item p {
+  padding: var(--spacing-lg);
+  margin: 0;
+  color: var(--text-light);
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================================
+   CTA SECTION
+   ============================================================================ */
+
+.cta-section {
+  background: linear-gradient(135deg, var(--accent) 0%, #333 100%);
+  color: white;
+  padding: var(--spacing-2xl);
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-section h2 {
+  color: white;
+  margin-bottom: var(--spacing-md);
+}
+
+.cta-section p {
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--spacing-lg);
+}
+
+.cta-section .btn {
+  background: white;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.cta-section .btn:hover {
+  background: #111 !important;
+  color: #fff !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ============================================================================
+   PAGE FOOTER
+   ============================================================================ */
+
+.page-footer {
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: var(--text-medium);
+  font-size: 0.9rem;
+  border-top: 2px solid var(--border);
+  margin-top: var(--spacing-2xl);
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .section-header {
+    font-size: 1.5rem;
+    margin: var(--spacing-xl) 0 var(--spacing-lg);
+  }
+
+  .instruction-card {
+    grid-template-columns: 1fr;
+  }
+
+  .instruction-number {
+    width: 100%;
+    max-width: 60px;
+    margin: 0 auto;
+  }
+
+  .example-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .clues-example {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .difficulty-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .page-header {
+    padding: var(--spacing-lg);
+  }
+
+  .how-to-play-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .section-header {
+    font-size: 1.3rem;
+  }
+
+  .instruction-card {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .instruction-number {
+    font-size: 1.5rem;
+  }
+
+  .sample-crossword td {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .faq-item summary {
+    padding: var(--spacing-md);
+  }
+
+  .faq-item p {
+    padding: var(--spacing-md);
+  }
+
+  .cta-section {
+    padding: var(--spacing-lg);
+  }
+
+  .cta-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .cta-section .btn {
+    font-size: 0.9rem;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+}

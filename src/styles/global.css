@@ -1,0 +1,533 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Grenze+Gotisch:wght@100..900&display=swap");
+
+/* ==========================================================================
+  TEXTURA DE RUÍDO TIPO JORNAL
+  ========================================================================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  background-image: url('data:image/svg+xml;utf8,<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><filter id="noise" x="0" y="0"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="120" height="120" fill="white"/><rect width="120" height="120" filter="url(%23noise)"/></svg>');
+  background-size: 300px 300px;
+  mix-blend-mode: multiply;
+}
+/**
+ * CROSSWORDS - ESTILOS GLOBAIS
+ * Arquivo: src/styles/global.css
+ */
+
+/* ============================================================================
+   VARIÁVEIS E CONFIGURAÇÃO
+   ============================================================================ */
+
+:root {
+  /* Cores principais */
+  --paper-color: #fff;
+  --paper-dark: #f2f2f2;
+  --text-dark: #111;
+  --text-light: #555;
+  --text-medium: #888;
+  --accent: #111;
+  --accent-light: #555;
+  --success: #111;
+  --error: #111;
+  --ink: #000;
+  --border: #bbb;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  /* Tipografia */
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-gothic: "Grenze Gotisch", cursive, serif;
+  --font-sans-grotesque: "Bricolage Grotesque", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Espaçamento */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Animações */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 250ms ease-out;
+  /* --font-gothic já definido acima */
+}
+
+/* ============================================================================
+   RESET E CONFIGURAÇÃO BASE
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: linear-gradient(135deg, #1a1410 0%, #2d1810 100%);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================================================
+   TIPOGRAFIA
+   ============================================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: -1px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-light);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: #222;
+  text-decoration: none;
+}
+
+/* ============================================================================
+   BOTÕES
+   ============================================================================ */
+
+button,
+.btn {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--paper-color);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--accent-light);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--paper-color);
+  color: var(--text-dark);
+  border: 2px solid var(--text-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background: var(--text-dark);
+  color: #fff;
+}
+
+/* Garante texto branco em hover para qualquer botão .btn */
+.btn:hover,
+button:hover {
+  color: #fff;
+}
+
+/* Garante texto branco em hover para links de fase */
+.phase-link:hover {
+  color: #fff !important;
+}
+
+.btn-large {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: 1.1rem;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 1.2rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: var(--paper-color);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   INPUTS
+   ============================================================================ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  font-family: var(--font-serif);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--paper-color);
+  color: var(--text-dark);
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196, 64, 47, 0.1);
+}
+
+/* ============================================================================
+   TABELAS
+   ============================================================================ */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+th,
+td {
+  padding: var(--spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--paper-dark);
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+tr:hover {
+  background: rgba(196, 64, 47, 0.05);
+}
+
+/* ============================================================================
+   CARDS E CONTAINERS
+   ============================================================================ */
+
+.card {
+  background: var(--paper-color);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* ============================================================================
+   ESTILOS DE JORNAL
+   ============================================================================ */
+
+.newspaper-masthead {
+  border-bottom: 3px solid var(--ink);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-title {
+  font-size: 4rem;
+  letter-spacing: 8px;
+  font-weight: bold;
+  font-family: var(--font-gothic);
+  color: var(--text-dark);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: var(--spacing-sm);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--text-light);
+  font-weight: normal;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-style: italic;
+  letter-spacing: 2px;
+  margin-top: var(--spacing-sm);
+}
+
+.newspaper-footer {
+  background: linear-gradient(
+    180deg,
+    var(--paper-dark) 0%,
+    var(--paper-color) 100%
+  );
+  border-top: 3px solid var(--ink);
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.newspaper-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink),
+    var(--ink) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-muted {
+  color: var(--text-light);
+}
+
+.mt {
+  margin-top: var(--spacing-md);
+}
+
+.mb {
+  margin-bottom: var(--spacing-md);
+}
+
+.p {
+  padding: var(--spacing-md);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .main-title {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+  }
+
+  .btn-large {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .main-title {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================================================================
+   PAPEL TEXTURIZADO
+   ============================================================================ */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================================================
+   SCROLL PROGRESS
+   ============================================================================ */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  z-index: 1000;
+  transition: width var(--transition-fast);
+}
